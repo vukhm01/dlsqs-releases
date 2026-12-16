@@ -1,0 +1,8 @@
+{
+  "version": "13.0.0",
+  "releaseDate": "2026-12-16",
+  "mandatory": false,
+  "zipUrl": "https://github.com/TEN_GITHUB_CUA_BAN/dlsqs-releases/releases/download/v13.0.0/DLSQS_v13.0.0.zip",
+  "sha256": "C35CF6358DDECFACB6D541C31D92191F8E783B285C2E753FE3EDED82C2051EA1",
+  "changelog": "- Unified Block Length Sum (BLS) with multi-select & parameter grouping\n- Multi-select Block Visible Summary (BVS)\n- Added Auto-open toggle, active tab highlight & Staged Auto-Update engine"
+}
