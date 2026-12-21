@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLSQS Suite v13.1+ — Hướng dẫn sử dụng</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --primary: #0284c7;
+      --primary-soft: #e0f2fe;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --sidebar-w: 270px;
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+      --primary-soft: rgba(2, 132, 199, 0.16);
+      --indigo-soft: rgba(79, 70, 229, 0.18);
+      --emerald-soft: rgba(5, 150, 105, 0.16);
+      --rose-soft: rgba(225, 29, 72, 0.16);
+      --amber-soft: rgba(217, 119, 6, 0.16);
+      --purple-soft: rgba(124, 58, 237, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14.5px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Layout */
+    .app { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .brand {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11.5px; color: var(--text-soft); font-weight: 600; }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+    }
+    .nav-label {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.7px; color: var(--text-soft);
+      padding: 6px 10px; margin-top: 6px;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 9px;
+      text-decoration: none; color: var(--text-muted);
+      font-size: 13.5px; font-weight: 600;
+      margin-bottom: 3px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .nav-link:hover { background: var(--surface-2); color: var(--text); }
+    .nav-link.active { background: var(--primary-soft); color: var(--primary); }
+    .nav-num {
+      font-size: 11px; font-weight: 800;
+      width: 22px; height: 22px; border-radius: 6px;
+      display: grid; place-items: center;
+      background: var(--surface-2); color: var(--text-soft);
+      flex-shrink: 0;
+    }
+    .nav-link.active .nav-num { background: var(--primary); color: #fff; }
+
+    .sidebar-foot {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-soft);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex; align-items: center; gap: 12px; justify-content: space-between;
+    }
+    [data-theme="dark"] .topbar { background: rgba(17, 24, 39, 0.85); }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 480px; }
+    .menu-btn {
+      display: none; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; width: 36px; height: 36px; place-items: center;
+      color: var(--text); cursor: pointer;
+    }
+    .search-box {
+      position: relative; flex: 1;
+    }
+    .search-box svg {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--text-soft); width: 16px; height: 16px; pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    .btn-primary:hover { background: #0369a1; color: #fff; }
+    .btn svg { width: 15px; height: 15px; }
+
+    /* Container */
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 28px 60px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #0ea5e9;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.35);
+    }
+    .hero-kicker {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px;
+      color: #38bdf8; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 28px; font-weight: 800; letter-spacing: -0.4px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .hero-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      background: rgba(16, 185, 129, 0.18); border: 1px solid #34d399; color: #6ee7b7;
+    }
+    .hero p { color: #cbd5e1; margin-top: 8px; font-size: 14.5px; max-width: 760px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+    /* Accordion Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .section-card.hidden-by-search { display: none; }
+    .section-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+    .section-header:hover { background: var(--surface-2); }
+    .sh-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .sh-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+      flex-shrink: 0;
+    }
+    .sh-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .sh-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 1px; }
+    .chevron {
+      width: 20px; height: 20px; color: var(--text-soft);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .section-card.open .chevron { transform: rotate(180deg); color: var(--primary); }
+
+    .section-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .section-card.open .section-body { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-body-inner { padding-top: 16px; }
+
+    /* Accent Colors */
+    .acc-sky .sh-icon { background: var(--primary-soft); color: var(--primary); }
+    .acc-indigo .sh-icon { background: var(--indigo-soft); color: var(--indigo); }
+    .acc-rose .sh-icon { background: var(--rose-soft); color: var(--rose); }
+    .acc-emerald .sh-icon { background: var(--emerald-soft); color: var(--emerald); }
+    .acc-purple .sh-icon { background: var(--purple-soft); color: var(--purple); }
+    .acc-amber .sh-icon { background: var(--amber-soft); color: var(--amber); }
+
+    /* Grids & Mini Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+    }
+    .mini-card.top-sky { border-top: 3px solid var(--primary); }
+    .mini-card.top-indigo { border-top: 3px solid var(--indigo); }
+    .mini-card.top-emerald { border-top: 3px solid var(--emerald); }
+    .mini-card.top-purple { border-top: 3px solid var(--purple); }
+    .mini-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .mini-card p, .mini-card li { font-size: 13px; color: var(--text-muted); }
+
+    /* Callouts */
+    .callout {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+
+    /* Sub-accordion (nested) */
+    .sub-acc {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-top: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .sub-acc-btn {
+      width: 100%; border: none; background: var(--surface-2);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; color: var(--text); font-weight: 700; font-size: 13.5px;
+      text-align: left;
+    }
+    .sub-acc-btn:hover { background: var(--surface-3); }
+    .sub-acc-body { display: none; padding: 12px 14px; border-top: 1px solid var(--border); }
+    .sub-acc.open .sub-acc-body { display: block; }
+    .sub-acc .chevron { width: 16px; height: 16px; }
+    .sub-acc.open .chevron { transform: rotate(180deg); color: var(--primary); }
+
+    /* Lists */
+    ul.clean { list-style: none; padding-left: 0; }
+    ul.clean li {
+      position: relative; padding-left: 18px; margin-bottom: 7px;
+      color: var(--text-muted); font-size: 13.5px;
+    }
+    ul.clean li::before {
+      content: ""; position: absolute; left: 0; top: 9px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--primary);
+    }
+    ul.clean li strong { color: var(--text); }
+
+    /* Code & Copy chip */
+    code {
+      font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+      font-size: 12.5px;
+      background: var(--surface-3);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    .cmd-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cmd-chip:hover { background: var(--primary); color: #fff; }
+    .cmd-chip.indigo { background: var(--indigo-soft); color: var(--indigo); border-color: rgba(79,70,229,0.25); }
+    .cmd-chip.indigo:hover { background: var(--indigo); color: #fff; }
+    .cmd-chip.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(217,119,6,0.25); }
+    .cmd-chip.amber:hover { background: var(--amber); color: #fff; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left; padding: 9px 12px;
+      background: var(--surface-2); color: var(--text);
+      border-bottom: 2px solid var(--border-strong);
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text-muted); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    /* Interactive Palette Wireframe */
+    .wireframe {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-top: 12px;
+    }
+    .wire-top {
+      background: #0f172a; color: #f1f5f9;
+      padding: 8px 14px; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .wire-dots { display: flex; gap: 5px; align-items: center; }
+    .wire-body { padding: 14px; }
+    .wire-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .wire-tab {
+      flex: 1; text-align: center; padding: 7px 10px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text-muted); cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .wire-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .wire-help {
+      width: 36px; display: grid; place-items: center; border-radius: 8px;
+      background: #0f172a; color: #38bdf8; font-weight: 800; font-size: 13px;
+    }
+    .wire-panel {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 12px 14px; font-size: 13px; color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .wire-panel.active { display: block; }
+    .wire-bench {
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: 9px; padding: 10px 14px; font-size: 12.5px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .wire-bar-bg { flex: 1; min-width: 140px; height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+    .wire-bar-fill { width: 72%; height: 100%; background: linear-gradient(90deg, #0284c7, #34d399); border-radius: 99px; }
+    .wire-status {
+      margin-top: 10px; background: #0f172a; color: #e2e8f0;
+      padding: 7px 12px; border-radius: 8px; font-size: 11.5px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transform: translateY(80px); opacity: 0; transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Empty search state */
+    .no-results {
+      display: none; text-align: center; padding: 40px 20px;
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius); color: var(--text-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-btn { display: grid; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 14px; }
+      .container { padding: 16px 14px 50px; }
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 22px; }
+    }
+
+    /* Print */
+    @media print {
+      .sidebar, .topbar, .toast { display: none !important; }
+      .main { margin-left: 0 !important; }
+      .section-body, .sub-acc-body { display: block !important; }
+      .section-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">DLS</div>
+        <div>
+          <div class="brand-title">DLSQS Suite</div>
+          <div class="brand-sub">Hướng dẫn v13.1+</div>
+        </div>
+      </div>
+      <nav class="nav-scroll">
+        <div class="nav-label">Mục lục chức năng</div>
+        <a class="nav-link active" href="#sec-01" data-target="sec-01"><span class="nav-num">01</span>Giới thiệu &amp; Cài đặt</a>
+        <a class="nav-link" href="#sec-02" data-target="sec-02"><span class="nav-num">02</span>Cấu trúc Palette</a>
+        <a class="nav-link" href="#sec-03" data-target="sec-03"><span class="nav-num">03</span>Tab 1: Takeoff Sum</a>
+        <a class="nav-link" href="#sec-04" data-target="sec-04"><span class="nav-num">04</span>Tab 2: Block Count</a>
+        <a class="nav-link" href="#sec-05" data-target="sec-05"><span class="nav-num">05</span>Tab 3: Layer &amp; Utils</a>
+        <a class="nav-link" href="#sec-06" data-target="sec-06"><span class="nav-num">06</span>Bản quyền &amp; Auto-Update</a>
+        <a class="nav-link" href="#sec-07" data-target="sec-07"><span class="nav-num">07</span>Lưu ý &amp; Xử lý sự cố</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span>Offline Interactive Guide</span>
+        <span>v13.1+</span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" title="Mở menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh lệnh (LPS, CK, RF...) hoặc tính năng..." />
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn" id="expandAllBtn" title="Bung tất cả các mục">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+            Bung tất cả
+          </button>
+          <button class="btn" id="collapseAllBtn" title="Gom gọn tất cả các mục">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 20 5-5 5 5M7 4l5 5 5-5"/></svg>
+            Gom tất cả
+          </button>
+          <button class="btn" id="themeBtn" title="Đổi giao diện Sáng / Tối">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span id="themeText">Tối</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Hero -->
+        <section class="hero">
+          <div class="hero-kicker">⚡ DLS MEP Suite &nbsp;|&nbsp; Quantity Surveying &amp; MEP Drafting Toolkit</div>
+          <h1>
+            DLSQS Suite v13.1+
+            <span class="hero-badge">Dockable Palette Edition</span>
+          </h1>
+          <p>
+            Cẩm nang hướng dẫn sử dụng tương tác dành cho Kỹ sư MEP &amp; QS. Nhấn vào từng khu chức năng bên dưới để <b>bung / gom</b> nội dung, hoặc nhấp vào mã lệnh để <b>copy nhanh</b>.
+          </p>
+          <div class="hero-pills">
+            <span class="pill"><span class="dot" style="background:#38bdf8"></span>AutoCAD 2018–2025+ (.fas)</span>
+            <span class="pill"><span class="dot" style="background:#34d399"></span>ZWCAD 2022–2026+ (.zelx)</span>
+            <span class="pill"><span class="dot" style="background:#fbbf24"></span>Benchmark Dashboard</span>
+            <span class="pill"><span class="dot" style="background:#f472b6"></span>Auto-Update SHA-256</span>
+          </div>
+        </section>
+
+        <div id="noResults" class="no-results">
+          <p><b>Không tìm thấy kết quả phù hợp.</b> Hãy thử từ khóa khác như <code>LPS</code>, <code>DLSBC</code>, <code>Layer</code>, <code>Update</code>...</p>
+        </div>
+
+        <!-- 01 -->
+        <article class="section-card acc-sky open" id="sec-01">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">01</div>
+              <div>
+                <div class="sh-title">Giới thiệu chung &amp; Cài đặt nhanh</div>
+                <div class="sh-sub">Nền tảng hỗ trợ, nạp tự động qua Create_StartupLoader.bat và lệnh mở Palette</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <p style="color:var(--text-muted); margin-bottom:10px;">
+                <strong>DLSQS Suite</strong> (DLS Quantity Surveying &amp; MEP Drafting Toolkit) là bộ công cụ bóc tách khối lượng (Takeoff) và triển khai bản vẽ cơ điện (MEP) nhanh trực tiếp trên CAD thông qua giao diện C# Dockable Palette.
+              </p>
+              <div class="grid-3">
+                <div class="mini-card top-sky">
+                  <h4 style="color:var(--primary);">AutoCAD 2018–2024</h4>
+                  <p>• .NET Framework 4.8<br>• Backend: <code>.fas</code></p>
+                </div>
+                <div class="mini-card top-indigo">
+                  <h4 style="color:var(--indigo);">AutoCAD 2025+</h4>
+                  <p>• .NET 8.0<br>• Backend: <code>.fas</code></p>
+                </div>
+                <div class="mini-card top-emerald">
+                  <h4 style="color:var(--emerald);">ZWCAD 2022–2026+</h4>
+                  <p>• .NET Framework 4.8<br>• Backend: <code>.zelx</code></p>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Lệnh mở bảng điều khiển:</strong> <button class="cmd-chip" data-copy="DLSQSPANEL">DLSQSPANEL</button> — có tùy chọn <strong>Auto-open</strong> ở góc dưới bảng để tự mở khi khởi động CAD.
+              </div>
+              <ul class="clean" style="margin-top:10px;">
+                <li><strong>Cài đặt bằng <code>Create_StartupLoader.bat</code>:</strong>
+                  <div style="margin-top:4px; padding-left:8px;">
+                    • <code>[1]</code> Tạo <code>DLSQS_Loader.lsp</code> để nạp qua <code>APPLOAD → Startup Suite</code> (không đụng Registry).<br>
+                    • <code>[2]</code> Đăng ký DemandLoad tự động qua Windows Registry (cần <strong>Run as Administrator</strong>, chạy 1 lần khi đổi thư mục).
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="section-card acc-indigo open" id="sec-02">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">02</div>
+              <div>
+                <div class="sh-title">Cấu trúc giao diện Dockable Palette</div>
+                <div class="sh-sub">Mô phỏng tương tác 3 Tab chính, nút ? GuideBook, Benchmark Dashboard &amp; Status Bar</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <ul class="clean">
+                <li><strong>Thanh Tab trên cùng (3 Tab + nút <code>?</code> mở GuideBook online):</strong> Chuyển nhanh giữa <em>Takeoff Sum</em>, <em>Block Count</em> và <em>Layer &amp; Utils</em>.</li>
+                <li><strong>Benchmark Dashboard:</strong> Hiển thị trạng thái lệnh đang chạy, thanh tiến trình, thời gian thực thi (<code>s/ms</code>), tốc độ xử lý (<code>obj/s</code>) và nút tích <strong>Auto-open</strong>.</li>
+                <li><strong>Thanh chân trang (Status Bar):</strong> Trạng thái bản quyền (<code>TRIAL</code> / <code>★ PRO</code>), nút <code>Upgrade</code> / <code>Renew</code>, thông báo bản mới (<code>[⬆ vX.X.X]</code>) và trạng thái CAD (<code>STANDBY</code> / <code>BUSY</code>).</li>
+              </ul>
+
+              <div class="wireframe">
+                <div class="wire-top">
+                  <div class="wire-dots">
+                    <span class="dot" style="background:#f87171"></span>
+                    <span class="dot" style="background:#fbbf24"></span>
+                    <span class="dot" style="background:#34d399"></span>
+                    <span style="margin-left:8px;">DLSQSPANEL — Mô phỏng giao diện tương tác</span>
+                  </div>
+                  <span style="color:#38bdf8; font-size:11px;">v13.1+</span>
+                </div>
+                <div class="wire-body">
+                  <div class="wire-tabs">
+                    <button class="wire-tab active" type="button" data-wire="wp1">Takeoff Sum</button>
+                    <button class="wire-tab" type="button" data-wire="wp2">Block Count</button>
+                    <button class="wire-tab" type="button" data-wire="wp3">Layer &amp; Utils</button>
+                    <div class="wire-help" title="Mở GuideBook online">?</div>
+                  </div>
+                  <div class="wire-panel active" id="wp1">
+                    <strong>Tab 1: Takeoff Sum</strong> — Bóc tách khối lượng chiều dài (<code>LPS/LSS/LMS/TL</code>), số lượng Block (<code>BNS/BTS/BVS/BLS</code>), Text (<code>TMS</code>) và kiểm tra liên kết bảng (<code>CK/CL/RF</code>).
+                  </div>
+                  <div class="wire-panel" id="wp2">
+                    <strong>Tab 2: Block Count (DLSBC)</strong> — Đếm và đánh số thứ tự tự động theo nhóm Block, lọc <code>MODEL/LAYOUT</code>, Visual Preview 15 hình học + Pick Shape &amp; 20 màu tương phản cao.
+                  </div>
+                  <div class="wire-panel" id="wp3">
+                    <strong>Tab 3: Layer &amp; Utils</strong> — Quản lý &amp; tạo nhanh Layer MEP chuẩn <code>Prefix-System-Material-Size</code>, gán lệnh tắt vẽ ống, <code>Draw Sample</code> (1m), cập nhật <code>Width</code> và thống kê theo PrefixA.
+                  </div>
+                  <div class="wire-bench">
+                    <span><strong>Benchmark:</strong> Hoàn tất <code>LPS</code> • <strong>124 ms</strong> • <strong>4.250 obj/s</strong></span>
+                    <div class="wire-bar-bg"><div class="wire-bar-fill"></div></div>
+                    <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; color:var(--text);">
+                      <input type="checkbox" checked disabled /> Auto-open
+                    </label>
+                  </div>
+                  <div class="wire-status">
+                    <span>Bản quyền: <strong style="color:#34d399;">★ PRO</strong> &nbsp;|&nbsp; <span style="color:#fbbf24;">Upgrade / Renew</span></span>
+                    <span>Cập nhật: <strong style="color:#38bdf8;">[⬆ vX.X.X]</strong> &nbsp;|&nbsp; CAD: <strong style="color:#34d399;">STANDBY</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="section-card acc-sky" id="sec-03">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">03</div>
+              <div>
+                <div class="sh-title">Tab 1: Takeoff Sum — Bóc tách khối lượng</div>
+                <div class="sh-sub">Linear Takeoff, Block Takeoff, Text Takeoff &amp; Verification (ON/OFF &amp; in-place shortcut edit)</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <div class="callout">
+                <strong>Cơ chế thông minh:</strong> Cho phép <strong>bật/tắt (<code>ON/OFF</code>)</strong> và <strong>sửa lệnh tắt trực tiếp tại chỗ (in-place edit)</strong> cho từng công cụ; tự lưu vào mục <code>[Shortcut]</code> trong <code>DLSQS_Config.txt</code>. Mọi lệnh Takeoff tự chuyển màu hiện hành về <code>BYLAYER</code> và bảng xuất ra ở layer <code>DLS_Table</code> nét <code>Continuous</code>.
+              </div>
+
+              <!-- Sub 1 -->
+              <div class="sub-acc open">
+                <button class="sub-acc-btn" type="button">
+                  <span>Linear Takeoff (m) &amp; Mẹo nhanh TL</span>
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="sub-acc-body">
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th style="width:110px;">Lệnh</th><th style="width:210px;">Chức năng</th><th>Mô tả</th></tr></thead>
+                      <tbody>
+                        <tr><td><button class="cmd-chip" data-copy="LPS">LPS</button></td><td><strong>Line / Polyline (m)</strong></td><td>Thống kê tổng chiều dài Line/Polyline theo Layer.</td></tr>
+                        <tr><td><button class="cmd-chip" data-copy="LSS">LSS</button></td><td><strong>Line Style Sum (m)</strong></td><td>Thống kê tổng chiều dài theo kiểu đường nét (Linetype).</td></tr>
+                        <tr><td><button class="cmd-chip" data-copy="LMS">LMS</button></td><td><strong>MultiLine Sum (m)</strong></td><td>Thống kê tổng chiều dài MLine theo Layer và bề rộng (DN).</td></tr>
+                        <tr><td><button class="cmd-chip" data-copy="TL">TL</button></td><td><strong>Quick Total Length</strong></td><td>Mẹo nhanh: cộng nhanh chiều dài các đường đã chọn (có hỗ trợ hệ số Scale).</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub 2 -->
+              <div class="sub-acc open">
+                <button class="sub-acc-btn" type="button">
+                  <span>Block Takeoff (PCS / m) &amp; Text Takeoff</span>
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="sub-acc-body">
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th style="width:110px;">Lệnh</th><th style="width:210px;">Chức năng</th><th>Mô tả</th></tr></thead>
+                      <tbody>
+                        <tr><td><button class="cmd-chip indigo" data-copy="BNS">BNS</button></td><td><strong>Block Name Sum</strong></td><td>Đếm số lượng theo tên Block (nhận diện cả Dynamic Block).</td></tr>
+                        <tr><td><button class="cmd-chip indigo" data-copy="BTS">BTS</button></td><td><strong>Block Text Sum</strong></td><td>Đếm số lượng Block kèm nội dung Attribute Text.</td></tr>
+                        <tr><td><button class="cmd-chip indigo" data-copy="BVS">BVS</button></td><td><strong>Block Visible Sum</strong></td><td>Đếm số lượng Dynamic Block theo trạng thái <code>Visibility</code> (hộp thoại chọn nhiều/tất cả).</td></tr>
+                        <tr><td><button class="cmd-chip indigo" data-copy="BLS">BLS</button></td><td><strong>Block Length Sum (m)</strong></td><td>Hợp nhất thống kê chiều dài (m) của Dynamic Block/Attribute (hộp thoại DCL chọn nhiều Block cùng nhóm thuộc tính, chọn trường gom nhóm và trường chiều dài).</td></tr>
+                        <tr><td><button class="cmd-chip indigo" data-copy="TMS">TMS</button></td><td><strong>Advanced Text Sum</strong></td><td>Thống kê nội dung Text / MText kèm Layer.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub 3 -->
+              <div class="sub-acc open">
+                <button class="sub-acc-btn" type="button">
+                  <span>Verification &amp; Table (Kiểm tra liên kết 2 chiều)</span>
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="sub-acc-body">
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th style="width:110px;">Lệnh</th><th style="width:210px;">Chức năng</th><th>Mô tả</th></tr></thead>
+                      <tbody>
+                        <tr><td><button class="cmd-chip amber" data-copy="CK">CK</button></td><td><strong>Check Link</strong></td><td>Click vào ô màu xám <code>Qty (Linked)</code> trên bảng → vẽ tia liên kết, làm mờ các layer khác (Fade 70%), highlight và zoom mượt tới đối tượng thực trên bản vẽ.</td></tr>
+                        <tr><td><button class="cmd-chip amber" data-copy="CL">CL</button></td><td><strong>Collect Items</strong></td><td>Click vào ô màu xám trên bảng → chọn toàn bộ đối tượng liên kết và bật Grips xanh.</td></tr>
+                        <tr><td><button class="cmd-chip amber" data-copy="RF">RF</button></td><td><strong>Refresh STT Table</strong></td><td>Đánh lại số thứ tự khi xóa dòng trên bảng và đồng bộ lại từ điển liên kết Handles.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="section-card acc-rose" id="sec-04">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">04</div>
+              <div>
+                <div class="sh-title">Tab 2: Block Count (DLSBC)</div>
+                <div class="sh-sub">Đếm &amp; đánh số thứ tự tự động theo nhóm Block, Visual Preview, Auto-Renumbering</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <p style="color:var(--text-muted); margin-bottom:10px;">
+                Quản lý danh sách nhóm Block đã đếm kèm số lượng, không gian làm việc (<code>MODEL</code> hoặc <code>LAYOUT</code>) và khung <strong>Visual Preview</strong> hình dạng + màu sắc.
+              </p>
+              <ul class="clean">
+                <li><strong><code>Hide Dis-Block</code> / <code>Show All</code>:</strong> Lọc chỉ hiện các Block thuộc không gian làm việc hiện tại.</li>
+                <li><strong><code>New Block</code>:</strong> Tạo nhóm Block đếm mới với <strong>15 hình học có sẵn</strong> (Rectangle, Circle, Hexagon, Triangle, Star, Diamond, Shield, Heart, Apple, Gear, Clover...) hoặc <code>[Pick Shape from Screen...]</code> lấy hình đóng bất kỳ trên bản vẽ làm khung; tự động xoay vòng <strong>20 màu tương phản cao</strong>.</li>
+                <li><strong><code>Rename</code>:</strong> Đổi tên nhóm Block trực tiếp.</li>
+                <li><strong><code>Start</code> / <code>Continue</code>:</strong> Bắt đầu hoặc tiếp tục đếm tăng dần tự động; nếu người dùng xóa bớt/copy thủ công thì tự động đánh lại số (<strong>Auto-Renumbering</strong>) khi tiếp tục đếm.</li>
+                <li><strong><code>Check Link</code> / <code>Show Table</code> / <code>Refresh</code>:</strong> Kiểm tra vị trí liên kết, xuất bảng tổng hợp (có preview Block) và làm mới danh sách.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="section-card acc-emerald" id="sec-05">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">05</div>
+              <div>
+                <div class="sh-title">Tab 3: Layer &amp; Utils</div>
+                <div class="sh-sub">Quản lý &amp; tạo nhanh Layer MEP chuẩn Prefix-System-Material-Size, Draw Sample &amp; Map Short Key</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <div class="callout emerald">
+                <strong>Cấu trúc đặt tên Layer MEP:</strong> <code>Prefix (A) - System (B) - Material (C) - Size (D)</code> đọc từ <code>DLSQS_Config.txt</code>.<br>
+                <strong>Lưu ý bản quyền:</strong> Tài khoản <strong>★ Pro</strong> lưu cố định <code>Prefix (A)</code> theo Registry máy; bản <strong>Trial</strong> mặc định về <code>DLS</code>.
+              </div>
+              <div class="grid-2">
+                <div class="mini-card top-emerald">
+                  <h4 style="color:var(--emerald);">Công cụ cấu hình &amp; Tạo Layer</h4>
+                  <ul class="clean" style="margin-top:6px;">
+                    <li><strong><code>Data</code>:</strong> Mở trực tiếp <code>DLSQS_Config.txt</code> bằng Notepad.</li>
+                    <li><strong><code>Refresh</code>:</strong> Tự động sắp xếp tăng dần theo thứ tự tự nhiên (natural sort: <code>D16, D20... D110</code>), lọc trùng, lưu lại vào <code>DLSQS_Config.txt</code> rồi tải lại giao diện.</li>
+                    <li><strong><code>+ New</code> / <code>+ Add</code>:</strong> Thêm mã System (B) / Material (C) / New Size thẳng vào <code>DLSQS_Config.txt</code>.</li>
+                    <li><strong><code>Create Layer</code>:</strong> Chọn size trong <code>AVAILABLE SIZES (D)</code> (<code>Select All</code>, <code>Clear All</code>, <code>Width [10]</code>) → tạo nhanh Layer kèm custom Linetype có chữ size, lineweight <code>0.50mm</code> và XData độ rộng Polyline.</li>
+                  </ul>
+                </div>
+                <div class="mini-card top-sky">
+                  <h4 style="color:var(--primary);">Quản lý Layer hiện có (Short Key Map)</h4>
+                  <ul class="clean" style="margin-top:6px;">
+                    <li><strong>Đổi màu &amp; Phím tắt:</strong> Click ô màu để đổi màu trực tiếp cho Layer. Phím tắt đề xuất tự loại bỏ ký tự đặc biệt (<code>.</code>, <code>_</code>, <code>-</code>...) để gõ lệnh mượt.</li>
+                    <li><strong><code>Draw Sample</code>:</strong> Vẽ nhanh hàng loạt đoạn Polyline mẫu dài <code>1m (1000mm)</code> đúng Layer/Linetype/Width/màu <code>BYLAYER</code>, kèm nhãn tên Layer ở bên phải mỗi đoạn.</li>
+                    <li><strong><code>Map Short Key</code>:</strong> Đăng ký lệnh tắt vẽ nhanh Polyline cho toàn bộ Layer trong danh sách (tự chuyển màu về <code>BYLAYER</code>) và hiện hộp thoại xác nhận.</li>
+                    <li><strong><code>Width</code>:</strong> Cập nhật đồng loạt bề rộng (Constant Width) cho các Layer đang hiển thị và các Polyline đã vẽ trên Layer đó.</li>
+                    <li><strong><code>Layer Sum by PrefixA</code>:</strong> Thống kê nhanh chiều dài (m) theo vùng quét hoặc toàn bản vẽ cho mọi Layer bắt đầu bằng <code>PrefixA-*</code>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="section-card acc-purple" id="sec-06">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">06</div>
+              <div>
+                <div class="sh-title">Hệ thống Bản quyền &amp; Auto-Update</div>
+                <div class="sh-sub">Trial 30 ngày, kích hoạt Pro theo HWID &amp; cập nhật tự động qua GitHub Releases</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <div class="grid-2">
+                <div class="mini-card top-purple">
+                  <h4 style="color:var(--purple);">🔐 Bản quyền</h4>
+                  <ul class="clean" style="margin-top:6px;">
+                    <li>Tự động cấp <strong>Trial 30 ngày</strong> lần đầu sử dụng.</li>
+                    <li>Hỗ trợ kích hoạt <strong>★ Pro</strong> theo Hardware ID (<code>HWID</code>).</li>
+                  </ul>
+                </div>
+                <div class="mini-card top-sky">
+                  <h4 style="color:var(--primary);">🚀 Auto-Update tự động</h4>
+                  <ul class="clean" style="margin-top:6px;">
+                    <li>Kiểm tra ngầm sau <strong>5 giây</strong> khi mở Palette qua GitHub Releases.</li>
+                    <li>Tải gói ZIP kiểm tra mã băm <strong>SHA-256</strong>, đổi tên DLL đang chạy sang <code>.old</code> tránh khóa file (tự dọn sạch lần mở CAD kế tiếp).</li>
+                    <li>Bảo toàn dữ liệu người dùng trong <code>DLSQS_Config.txt</code> bằng cơ chế <strong>Smart Section Merge</strong>.</li>
+                    <li>Hiển thị <strong>Release Notes</strong> lấy trực tiếp từ GitHub Release trước khi nâng cấp &amp; thông báo tóm tắt 1 lần sau khi mở lại CAD.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="section-card acc-amber" id="sec-07">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">07</div>
+              <div>
+                <div class="sh-title">Lưu ý &amp; Mẹo xử lý sự cố</div>
+                <div class="sh-sub">Bảo toàn thẻ cấu hình DLSQS_Config.txt, đồng bộ RF và nút ? GuideBook</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <div class="callout amber">
+                <strong>⚠️ Không xóa các thẻ cấu hình:</strong> Khi chỉnh sửa tay file <code>DLSQS_Config.txt</code>, tuyệt đối không xóa các thẻ <code>[Material]</code>, <code>[End of Material]</code>, <code>[SizeType]</code>, <code>[End of SizeType]</code>, <code>[Shortcut]</code>, <code>[End of Shortcut]</code>...
+              </div>
+              <ul class="clean">
+                <li><strong>Sau khi xóa dòng trong bảng Takeoff:</strong> Dùng lệnh <button class="cmd-chip amber" data-copy="RF">RF</button> để đánh lại STT và đồng bộ liên kết trước khi chạy <code>CK</code> / <code>CL</code>.</li>
+                <li><strong>Tài liệu mới nhất:</strong> Nút <code>?</code> trên thanh Tab luôn mở tài liệu <strong>GuideBook</strong> mới nhất online.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã copy lệnh!</div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const menuBtn = document.getElementById('menuBtn');
+    const cards = Array.from(document.querySelectorAll('.section-card'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const searchInput = document.getElementById('searchInput');
+    const noResults = document.getElementById('noResults');
+    const toast = document.getElementById('toast');
+
+    // Toggle main section accordions
+    document.querySelectorAll('.section-header').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.section-card').classList.toggle('open');
+      });
+    });
+
+    // Toggle sub-accordions
+    document.querySelectorAll('.sub-acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.sub-acc').classList.toggle('open');
+      });
+    });
+
+    // Expand / Collapse all
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      cards.forEach(c => c.classList.add('open'));
+      document.querySelectorAll('.sub-acc').forEach(s => s.classList.add('open'));
+    });
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      cards.forEach(c => c.classList.remove('open'));
+    });
+
+    // Sidebar nav click -> open target card & highlight
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.classList.add('open');
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          sidebar.classList.remove('mobile-open');
+        }
+      });
+    });
+
+    // Mobile menu
+    menuBtn.addEventListener('click', () => sidebar.classList.toggle('mobile-open'));
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+    const applyTheme = (t) => {
+      document.documentElement.setAttribute('data-theme', t);
+      if (t === 'dark') {
+        themeText.textContent = 'Sáng';
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+      } else {
+        themeText.textContent = 'Tối';
+        themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      }
+      localStorage.setItem('dlsqs-theme', t);
+    };
+    const savedTheme = localStorage.getItem('dlsqs-theme') || 'light';
+    applyTheme(savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Live search & auto-expand matches
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          card.classList.remove('hidden-by-search');
+          visibleCount++;
+          if (q) {
+            card.classList.add('open');
+            card.querySelectorAll('.sub-acc').forEach(s => {
+              if (s.textContent.toLowerCase().includes(q)) s.classList.add('open');
+            });
+          }
+        } else {
+          card.classList.add('hidden-by-search');
+        }
+      });
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+
+    // Wireframe tab switcher
+    document.querySelectorAll('.wire-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.wire-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.wire-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.getAttribute('data-wire')).classList.add('active');
+      });
+    });
+
+    // Copy command chip
+    let toastTimer;
+    document.querySelectorAll('.cmd-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const cmd = chip.getAttribute('data-copy');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(cmd).catch(() => {});
+        }
+        toast.textContent = 'Đã copy lệnh: ' + cmd;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+      });
+    });
+  </script>
+</body>
+</html>
