@@ -1,8 +1,8 @@
 {
-  "version": "13.1.2",
-  "releaseDate": "2026-12-17",
+  "version": "13.2.1",
+  "releaseDate": "2026-12-21",
   "mandatory": false,
-  "zipUrl": "https://github.com/vukhm01/dlsqs-releases/releases/download/v13.1.2/DLSQS_v13.1.2.zip",
-  "sha256": "7c3b65d5ecb6a39022e75420fbc2c98a2c107460cc3e422a692607b32987106c",
+  "zipUrl": "https://github.com/vukhm01/dlsqs-releases/releases/download/v13.2.1/DLSQS_v13.2.0.zip",
+  "sha256": "bf6bfce6d98661822710fa4161894859219e190f3a70c3742c20228fcf829f77",
   "changelog": "- Unified Block Length Sum (BLS) with multi-select & parameter grouping\n- Multi-select Block Visible Summary (BVS)\n- Added Auto-open toggle, active tab highlight & Staged Auto-Update engine"
 }
