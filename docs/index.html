@@ -491,6 +491,84 @@
       .section-body, .sub-acc-body { display: block !important; }
       .section-card { break-inside: avoid; box-shadow: none; }
     }
+  
+    /* Release Notes Section */
+    .rel-toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px; margin-bottom: 14px;
+    }
+    .rel-input {
+      flex: 1; min-width: 210px;
+      padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text);
+      font-family: var(--font-mono); font-size: 12.5px;
+      outline: none;
+    }
+    .rel-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .rel-status {
+      font-size: 12.5px; color: var(--text-soft); margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .rel-status.error { color: var(--rose); font-weight: 500; }
+    .rel-status.ok { color: var(--emerald); font-weight: 500; }
+    .rel-item {
+      border: 1px solid var(--border); border-radius: 11px;
+      margin-bottom: 10px; overflow: hidden; background: var(--surface);
+    }
+    .rel-head {
+      width: 100%; border: none; background: var(--surface-2);
+      padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; color: var(--text); text-align: left;
+      transition: background 0.15s ease;
+    }
+    .rel-head:hover { background: var(--surface-3); }
+    .rel-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .rel-tag {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid rgba(2, 132, 199, 0.28);
+    }
+    .rel-badge-latest {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      background: var(--emerald-soft); color: var(--emerald);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .rel-badge-pre {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      background: var(--amber-soft); color: var(--amber);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .rel-title { font-size: 13.75px; font-weight: 700; }
+    .rel-meta { font-size: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+    .rel-body { display: none; padding: 14px 16px; border-top: 1px solid var(--border); font-size: 13.25px; color: var(--text-muted); line-height: 1.65; }
+    .rel-item.open .rel-body { display: block; }
+    .rel-item .chevron { width: 17px; height: 17px; }
+    .rel-item.open .chevron { transform: rotate(180deg); color: var(--primary); }
+    .rel-md h3, .rel-md h4 { color: var(--text); font-size: 13.5px; font-weight: 700; margin: 10px 0 4px; }
+    .rel-md h3:first-child, .rel-md h4:first-child { margin-top: 0; }
+    .rel-md ul { margin: 4px 0 8px 18px; }
+    .rel-md li { margin-bottom: 4px; }
+    .rel-md a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .rel-md a:hover { text-decoration: underline; }
+    .rel-md hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+    .rel-foot {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 12px; color: var(--text-soft);
+    }
+    .rel-link {
+      color: var(--primary); font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .rel-link:hover { text-decoration: underline; }
+    .acc-cyan .sh-icon { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+    @media print { .rel-body { display: block !important; } .rel-toolbar { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -512,7 +590,8 @@
         <a class="nav-link" href="#sec-04" data-target="sec-04"><span class="nav-num">04</span>Tab 2: Block Count</a>
         <a class="nav-link" href="#sec-05" data-target="sec-05"><span class="nav-num">05</span>Tab 3: Layer &amp; Utils</a>
         <a class="nav-link" href="#sec-06" data-target="sec-06"><span class="nav-num">06</span>Bản quyền &amp; Auto-Update</a>
-        <a class="nav-link" href="#sec-07" data-target="sec-07"><span class="nav-num">07</span>Lưu ý &amp; Xử lý sự cố</a>
+                <a class="nav-link" href="#sec-07" data-target="sec-07"><span class="nav-num">07</span>Lưu ý &amp; Xử lý sự cố</a>
+        <a class="nav-link" href="#sec-08" data-target="sec-08"><span class="nav-num">08</span>Lịch sử Release</a>
       </nav>
       <div class="sidebar-foot">
         <span>Offline Interactive Guide</span>
@@ -896,6 +975,39 @@
             </div>
           </div>
         </article>
+      
+        <!-- 08: Release Notes -->
+        <article class="section-card acc-cyan open" id="sec-08">
+          <button class="section-header" type="button">
+            <div class="sh-left">
+              <div class="sh-icon">08</div>
+              <div>
+                <div class="sh-title">Lịch sử phiên bản (Release Notes)</div>
+                <div class="sh-sub">Đọc tự động từ GitHub Releases hoặc nạp file JSON offline — bung/gom từng bản phát hành</div>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="section-body">
+            <div class="section-body-inner">
+              <div class="rel-toolbar">
+                <input type="text" id="ghRepoInput" class="rel-input" value="vukhm01/dlsqs-releases" placeholder="owner/repo (ví dụ: vukhm01/dlsqs-releases)" />
+                <button type="button" class="btn" id="fetchReleasesBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);">
+                  Tải Release Notes
+                </button>
+                <label class="btn" style="cursor:pointer;" title="Nạp file JSON xuất từ GitHub Releases API khi dùng offline">
+                  Nạp JSON
+                  <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+                </label>
+              </div>
+              <div id="relStatus" class="rel-status">
+                <span>Nhập <code>owner/repo</code> trên GitHub để đọc trực tiếp danh sách bản Release, hoặc nạp file <code>.json</code> offline.</span>
+              </div>
+              <div id="releaseList"></div>
+            </div>
+          </div>
+        </article>
+
       </main>
     </div>
   </div>
@@ -1019,6 +1131,220 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
       });
     });
+
+    // ===== Release Notes Reader (GitHub API + Offline JSON + Sample) =====
+    const ghRepoInput = document.getElementById('ghRepoInput');
+    const fetchReleasesBtn = document.getElementById('fetchReleasesBtn');
+    const importJsonInput = document.getElementById('importJsonInput');
+    const relStatus = document.getElementById('relStatus');
+    const releaseList = document.getElementById('releaseList');
+
+    const SAMPLE_RELEASES = [
+      {
+        tag_name: 'v13.1.0',
+        name: 'DLSQS Suite v13.1.0 — Dockable Palette & Auto-Update',
+        published_at: '2026-12-01T00:00:00Z',
+        prerelease: false,
+        html_url: '',
+        body: [
+          '### Điểm mới chính',
+          '- Giao diện C# Dockable Palette hỗ trợ AutoCAD 2018–2025+ (`.fas`) và ZWCAD 2022–2026+ (`.zelx`).',
+          '- Tích hợp **Benchmark Dashboard** hiển thị tiến trình, thời gian thực thi (`s/ms`), tốc độ (`obj/s`) và tùy chọn **Auto-open**.',
+          '- Hỗ trợ **Auto-Update** qua GitHub Releases kèm kiểm tra mã băm **SHA-256** và **Smart Section Merge** cho `DLSQS_Config.txt`.',
+          '### Cải tiến từng Tab',
+          '- **Takeoff Sum:** Bật/tắt (`ON/OFF`), sửa lệnh tắt trực tiếp tại chỗ (`in-place edit`), tự chuyển màu về `BYLAYER`.',
+          '- **Block Count (DLSBC):** 15 hình học có sẵn + `[Pick Shape from Screen...]`, 20 màu tương phản cao, tự đánh lại số (**Auto-Renumbering**).',
+          '- **Layer & Utils:** Sắp xếp tự nhiên (`natural sort`), `Draw Sample` (1m), `Width` đồng loạt và `Layer Sum by PrefixA`.'
+        ].join('\n')
+      }
+    ];
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMarkdown(md) {
+      if (!md) return '<p><em>Không có ghi chú thay đổi cho bản phát hành này.</em></p>';
+      const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let inList = false;
+
+      const formatInline = (txt) => {
+        let out = escapeHtml(txt);
+        out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        return out;
+      };
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          if (inList) { html += '</ul>'; inList = false; }
+          continue;
+        }
+        if (/^---+$/.test(line)) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<hr />';
+          continue;
+        }
+        const hMatch = line.match(/^#{1,4}\s+(.*)$/);
+        if (hMatch) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<h4>' + formatInline(hMatch[1]) + '</h4>';
+          continue;
+        }
+        const liMatch = line.match(/^[-*+]\s+(.*)$/);
+        if (liMatch) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += '<li>' + formatInline(liMatch[1]) + '</li>';
+          continue;
+        }
+        if (inList) { html += '</ul>'; inList = false; }
+        html += '<p>' + formatInline(line) + '</p>';
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    function formatDateVN(iso) {
+      if (!iso) return 'Không rõ ngày';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function renderReleases(items, isSample) {
+      if (!Array.isArray(items) || items.length === 0) {
+        releaseList.innerHTML = '<div class="mini-card"><p>Không có bản phát hành nào để hiển thị.</p></div>';
+        return;
+      }
+      releaseList.innerHTML = items.map((rel, idx) => {
+        const tag = escapeHtml(rel.tag_name || rel.tag || 'v?');
+        const title = escapeHtml(rel.name || tag);
+        const date = formatDateVN(rel.published_at || rel.created_at);
+        const isLatest = idx === 0 && !rel.prerelease;
+        const badge = rel.prerelease
+          ? '<span class="rel-badge-pre">Pre-release</span>'
+          : (isLatest ? '<span class="rel-badge-latest">Latest</span>' : '');
+        const linkHtml = rel.html_url
+          ? `<a class="rel-link" href="${escapeHtml(rel.html_url)}" target="_blank" rel="noopener noreferrer">Xem trên GitHub ↗</a>`
+          : (isSample ? '<span>Dữ liệu mẫu mặc định (v13.1.0)</span>' : '');
+        const assetCount = Array.isArray(rel.assets) ? rel.assets.length : 0;
+        const assetText = assetCount > 0 ? ` • ${assetCount} tệp đính kèm` : '';
+        return `
+          <div class="rel-item${idx === 0 ? ' open' : ''}">
+            <button class="rel-head" type="button">
+              <div class="rel-head-left">
+                <span class="rel-tag">${tag}</span>
+                ${badge}
+                <span class="rel-title">${title}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                <span class="rel-meta">${escapeHtml(date)}${assetText}</span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </button>
+            <div class="rel-body">
+              <div class="rel-md">${renderMarkdown(rel.body)}</div>
+              <div class="rel-foot">
+                <span>Phát hành: <strong>${escapeHtml(date)}</strong></span>
+                ${linkHtml}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      releaseList.querySelectorAll('.rel-head').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.rel-item').classList.toggle('open');
+        });
+      });
+    }
+
+    function normalizeRepo(input) {
+      let val = (input || '').trim();
+      // Hỗ trợ dán URL GitHub Pages: https://owner.github.io/repo/...
+      const ghPagesMatch = val.match(/^https?:\/\/([^.]+)\.github\.io\/([^\/?#]+)/i);
+      if (ghPagesMatch) {
+        return `${ghPagesMatch[1]}/${ghPagesMatch[2]}`;
+      }
+      // Hỗ trợ dán URL GitHub: https://github.com/owner/repo
+      val = val.replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+      const parts = val.split('/').filter(Boolean);
+      if (parts.length >= 2) {
+        return `${parts[0]}/${parts[1]}`;
+      }
+      return val;
+    }
+
+    async function fetchGitHubReleases(repoRaw) {
+      const repo = normalizeRepo(repoRaw);
+      if (!repo || !repo.includes('/')) {
+        relStatus.className = 'rel-status error';
+        relStatus.innerHTML = '<span>Vui lòng nhập đúng định dạng <code>owner/repo</code> (ví dụ: <code>myorg/DLSQS</code>).</span>';
+        return;
+      }
+      localStorage.setItem('dlsqs-gh-repo', repo);
+      ghRepoInput.value = repo;
+      relStatus.className = 'rel-status';
+      relStatus.innerHTML = `<span>Đang tải danh sách Release từ <code>${escapeHtml(repo)}</code>...</span>`;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 404
+            ? 'Không tìm thấy repo hoặc repo đang để chế độ Private.'
+            : `GitHub API trả về mã lỗi ${res.status}.`);
+        }
+        const data = await res.json();
+        renderReleases(data, false);
+        relStatus.className = 'rel-status ok';
+        relStatus.innerHTML = `<span>Đã tải <strong>${data.length}</strong> bản Release từ <code>${escapeHtml(repo)}</code>.</span>`;
+      } catch (err) {
+        relStatus.className = 'rel-status error';
+        relStatus.innerHTML = `<span>Không thể tải trực tiếp: ${escapeHtml(err.message)} Bạn có thể dùng nút <strong>Nạp JSON</strong> để xem offline.</span>`;
+      }
+    }
+
+    fetchReleasesBtn.addEventListener('click', () => fetchGitHubReleases(ghRepoInput.value));
+    ghRepoInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') fetchGitHubReleases(ghRepoInput.value);
+    });
+
+    importJsonInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+          renderReleases(list, false);
+          relStatus.className = 'rel-status ok';
+          relStatus.innerHTML = `<span>Đã nạp <strong>${list.length}</strong> bản Release từ tệp <code>${escapeHtml(file.name)}</code>.</span>`;
+        } catch (err) {
+          relStatus.className = 'rel-status error';
+          relStatus.innerHTML = '<span>Tệp JSON không hợp lệ. Hãy kiểm tra lại định dạng.</span>';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      e.target.value = '';
+    });
+
+    // Init Release section: nạp sẵn repo vukhm01/dlsqs-releases và tự tải khi mở trang
+    const DEFAULT_REPO = 'vukhm01/dlsqs-releases';
+    const savedRepo = normalizeRepo(localStorage.getItem('dlsqs-gh-repo') || DEFAULT_REPO);
+    ghRepoInput.value = savedRepo || DEFAULT_REPO;
+    renderReleases(SAMPLE_RELEASES, true);
+    fetchGitHubReleases(ghRepoInput.value);
+
   </script>
 </body>
 </html>
